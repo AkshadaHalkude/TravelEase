@@ -1,0 +1,129 @@
+<style>
+  .search-btn {
+    background-color: #fe424d;
+    border-radius: 50px;
+    color: #fff;
+    padding: 0 1rem 0 1rem;
+  }
+
+  .search-btn:hover {
+    background-color: #fe424d;
+    color: #fff;
+  }
+
+  .search-btn i {
+    display: inline;
+  }
+
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    text-align: center;
+  }
+
+  .search-btn:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+  }
+
+  .custom-dropdown {
+    width: 220px;
+    padding: 0.8rem 0;
+    margin-right: 5px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+  }
+
+  .custom-dropdown .dropdown-item {
+    padding: 0.6rem 1.2rem;
+  }
+
+  .custom-dropdown .dropdown-item:hover {
+    background-color: #f7f7f7;
+  }
+
+  .dropdown {
+    margin-left: 1rem;
+  }
+
+  .dropdown .btn-success {
+    width: 4rem;
+    height: 2.60rem;
+    border-radius: 24px;
+    margin-right: 7px;
+  }
+
+  .dropdown i {
+    width: 1.2rem;
+    padding-right: 0.3rem;
+  }
+</style>
+
+
+<nav class="navbar navbar-expand-md navbar-light bg-body-light border-bottom sticky-top">
+  <div class="container-fluid d-flex align-items-center">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center flex-fill" href="/listings">
+      <i class="fa-regular fa-compass me-2"></i>
+      <span class="brand-title">TravelEase</span>
+    </a>
+
+
+
+    <!-- Desktop search -->
+    <div class="d-none d-md-flex flex-fill ">
+      <form class="d-flex" role="search">
+        <input class="form-control me-2 search-inp" type="search" placeholder="Search destination" />
+        <button class="btn search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Profile dropdown -->
+    <div class="ms-auto">
+      <div class="dropdown">
+        <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          <i class="fa-solid fa-circle-user"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end custom-dropdown">
+          <% if(!currUser){%>
+            <li><a class="dropdown-item" href="/signup"><i class="fa-solid fa-user-plus"></i>&nbsp; <b>Sign Up</b></a>
+            </li>
+            <li><a class="dropdown-item" href="/login"><i class="fa-solid fa-right-to-bracket"></i>&nbsp; <b>Log
+                  In</b></a></li>
+            <%}%>
+
+              <% if(currUser){%>
+                <li class="dropdown-item text-muted">
+                  <i>Hello,&nbsp;<%= currUser.username %></i>
+                </li>
+                <li><a class="dropdown-item" href="/logout"><i
+                      class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp;<b> Log Out</b></a></li>
+                <%}%>
+
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="/listings/new">
+                      <i class="fa-solid fa-circle-plus"></i>&nbsp;Airbnb your home
+                    </a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile search (visible only on small screens) -->
+<div class="w-100 d-md-none mt-2 px-3">
+  <form class="d-flex" role="search">
+    <input class="form-control me-2 search-inp" type="search" placeholder="Search destination" />
+    <button class="btn search-btn" type="submit">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>
